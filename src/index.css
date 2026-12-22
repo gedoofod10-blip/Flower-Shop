@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", system-ui, sans-serif;
+  --font-display: "Amiri", "Tajawal", serif;
+
+  --color-ivory: #fbf8f3;
+  --color-cream: #f5eee4;
+  --color-blush: #f8ebec;
+  --color-soft-pink: #f2d4d8;
+  --color-dusty-rose: #c48b94;
+  --color-rose-deep: #a86c77;
+  --color-sage: #a9b8a2;
+  --color-sage-light: #e3eadd;
+  --color-forest: #2e4a3b;
+  --color-forest-deep: #1d3127;
+  --color-gold: #c9a76a;
+  --color-gold-light: #ead9b4;
+  --color-gold-deep: #a5843f;
+  --color-ink: #2a2623;
+  --color-muted: #6e655e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-soft-pink);
+    color: var(--color-forest-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-y {
+    @apply py-16 md:py-24;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold tracking-wide text-ivory shadow-md shadow-forest/20 transition duration-300 hover:bg-forest-deep active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold tracking-wide text-forest-deep shadow-md shadow-gold/20 transition duration-300 hover:bg-gold-light active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/25 bg-transparent px-6 py-3 text-sm font-bold tracking-wide text-forest transition duration-300 hover:border-forest hover:bg-forest hover:text-ivory active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-6 py-3 text-sm font-bold tracking-wide text-white shadow-md shadow-green-900/15 transition duration-300 hover:bg-[#1ebe5a] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.2em] text-gold-deep;
+  }
+  .card-luxe {
+    @apply overflow-hidden rounded-3xl bg-white ring-1 ring-forest/5 shadow-sm shadow-forest/5;
+  }
+  .gold-divider {
+    @apply mx-auto flex items-center justify-center gap-3 text-gold;
+  }
+  .gold-divider::before,
+  .gold-divider::after {
+    content: "";
+    @apply h-px w-12 bg-gold/60;
+  }
+  .input-luxe {
+    @apply w-full rounded-2xl border border-forest/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/15;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
